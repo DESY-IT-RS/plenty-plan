@@ -1,0 +1,16 @@
+env/
+__pycache__/
+.env
+.env.*
+public/
+/backup_*
+report.xml
+src/benchmark_wrapper.*
+.mypy_cache
+.pytest_cache
+build/
+dist/
+*.log
+*.egg-info*
+manage.env
+hostlist.txt

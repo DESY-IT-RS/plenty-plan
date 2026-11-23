@@ -1,0 +1,15 @@
+env/
+__pycache__/
+.env
+.env.*
+public/
+/backup_*
+report.xml
+.mypy_cache
+.pytest_cache
+build/
+dist/
+*.log
+manage.*
+.git
+

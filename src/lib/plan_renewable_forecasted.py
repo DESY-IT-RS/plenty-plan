@@ -112,6 +112,11 @@ def update_state(hosts_up_until, state_hosts_up_until, epoch_now):
 
     logging.info("updating state - compare to new forecast...")
     for host, up_until in hosts_up_until.items():
+        # if we changed the host list, a new host might appear in the state
+        # - initialize with -1!
+        if state_hosts_up_until.get(host, False) is False:
+            state_hosts_up_until[host] = -1
+
         if state_hosts_up_until[host] > up_until:
             # we promised this node will be up for longer than our forecast permits
             # - do nothing - environment sad, scientists happy :(

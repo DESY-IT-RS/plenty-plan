@@ -170,10 +170,17 @@ def plan(
         with open(budget_forecast, "r") as f:
             budget_forecast = json.load(f)
 
+        renewable = plan_renewable(hs23_ordered, budget_forecast)
         result = dict(
             watt_usage_all_hosts=watt_usage_all_hosts,
-            **plan_renewable(hs23_ordered, budget_forecast),
+            **renewable,
         )
+        # write metrics
+        if watt_usage_metrics_file:
+            watt_usage = get_watt_usage_metrics_file(renewable["watt_usage"])
+            with open(watt_usage_metrics_file, "w+") as f:
+                f.write(watt_usage)
+
     elif policy == "renewable_forecast":
         with open(budget_forecast, "r") as f:
             budget_forecast = json.load(f)

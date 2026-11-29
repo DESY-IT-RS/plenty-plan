@@ -3,10 +3,6 @@ import csv
 import io
 import logging
 
-# url = (
-#     "https://rf20.pages.desy.de/benchmark_wrapper/raw/hs23_series_benchmarks_latest.csv"
-# )
-
 
 def parse_csv(csv_file) -> []:
     pass

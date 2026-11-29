@@ -26,8 +26,8 @@ def get_fitting_hosts(hs23_results, max_watts):
         new_hosts[hostname] = res
         new_watts = get_watts(new_hosts.values())
 
-        #logging.debug(f"trying to add host {res}")
-        #logging.debug(f"new watts would be {new_watts}")
+        # logging.debug(f"trying to add host {res}")
+        # logging.debug(f"new watts would be {new_watts}")
         if new_watts <= max_watts:
             logging.debug("adding...")
             hosts_up = new_hosts
@@ -52,6 +52,10 @@ def plan_renewable(hs23_ordered, budget_forecast) -> dict:
     # for now, only use the next forecast slot
     power_budget = budget_forecast[0]["power_budget"]
     hosts_up, hosts_down = get_fitting_hosts(hs23_ordered, power_budget)
+
+    logging.info(f"hosts_up based on current forecast: {list(hosts_up.keys())}")
+    logging.info(f"hosts_down: {list(hosts_down.keys())}")
+
     hosts_up, hosts_down = list(hosts_up.values()), list(hosts_down.values())
 
     logging.debug(f"final watt usage: {get_watts(hosts_up)}")

@@ -5,39 +5,10 @@ import pathlib
 from lib.plan_renewable import plan_renewable
 from lib.plan_renewable_forecasted import plan_renewable_forecast
 from lib.plan_force_up_down import plan_all_up_ondemand, plan_all_up_maintenance
-from lib.helpers import get_max_watt_usage
+from lib.helpers import get_max_watt_usage, sort_stats_by_hs_w
 from lib.metrics import get_watt_usage_metrics_file
 
 logging.basicConfig(level=logging.DEBUG)
-
-
-def sort_stats_by_hs_w(node_stats: list[dict]) -> dict:
-    """
-    sort stats by hs/w, most hs/w first.
-
-    input:
-    [
-      {
-        "hostname": "batch-preprod002.desy.de",
-        "score": 334.2055,
-        "pwr_iqr_avg": 301.11845102505697,
-        "hs_w": 1.1098805100195928,
-        "cpu_governor": "ondemand"
-      },
-      {
-        "hostname": "batch-preprod003.desy.de",
-        "score": 336.6435,
-        "pwr_iqr_avg": 295.304435483871,
-        "hs_w": 1.1399879566603628,
-        "cpu_governor": "ondemand"
-      },
-      {
-        "hostname": "batch0950.desy.de",
-        "score": 341.9467,
-        "pwr_iqr_avg": 286.11670020120727,
-    """
-    stats_by_hs_w = sorted(node_stats, key=lambda d: d["hs_w"], reverse=True)
-    return stats_by_hs_w
 
 
 def to_ansible_inventory(results):

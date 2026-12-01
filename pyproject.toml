@@ -1,6 +1,6 @@
 [project]
 name = "plenty_plan"
-version = "0.0.0"
+version = "0.0.1"
 description = "plenty_plan - plan how to spend available watts"
 requires-python = ">=3.9"
 

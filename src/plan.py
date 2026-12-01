@@ -81,7 +81,7 @@ def host_results(hostlist: pathlib.Path):
 @click.option(
     "--policy",
     type=str,
-    help="policy to apply for the cluster. one of ['renewable', 'force_down', 'all_up_ondemand', 'all_down', 'all_maintenance']",
+    help="policy to apply for the cluster. one of ['renewable', 'renewable_forecast', 'all_up_ondemand', 'all_maintenance']",
     envvar="POLICY",
 )
 @click.option(

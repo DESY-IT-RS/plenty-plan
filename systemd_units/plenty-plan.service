@@ -1,0 +1,11 @@
+[Unit]
+Description=create a ansible inventory file from plenty-budget output
+
+
+[Service]
+Type=oneshot
+ExecStart=bash -c "/var/spool/plenty-plan/env/bin/plenty_plan plan"
+WorkingDirectory=/var/spool/plenty-plan/
+
+[Install]
+WantedBy=multi-user.target

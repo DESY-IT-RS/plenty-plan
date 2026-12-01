@@ -49,7 +49,8 @@ def get_fitting_hosts(hs23_results, max_watts):
 
 
 def plan_renewable(hs23_ordered, budget_forecast) -> dict:
-    # for now, only use the next forecast slot
+    # only use the first (upcoming) forecast slot,
+    # and scale the cluster according to this value
     power_budget = budget_forecast[0]["power_budget"]
     hosts_up, hosts_down = get_fitting_hosts(hs23_ordered, power_budget)
 

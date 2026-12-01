@@ -1,0 +1,9 @@
+[Unit]
+Description=create a ansible inventory file from plenty-budget output
+
+[Path]
+PathModified=/tmp/plenty_budget_out.json 
+Unit=plenty-plan.service
+
+[Install]
+WantedBy=multi-user.target

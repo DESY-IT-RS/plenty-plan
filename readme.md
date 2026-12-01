@@ -26,6 +26,43 @@ It is recommended to have benchmark results of all nodes for the `ondemand` and 
 
 ## usage
 
-run `plenty_plan plan --ansible` to generate output that is usable as an ansible inventory.
+Run `plenty_plan plan --ansible` to generate output that is usable as an ansible inventory.
+
+For a more permanent installation, it is recommended to run this tool as a systemd unit. Example unit files can be found in `systemd_units/`.
+
+
+## adding new policies
+
+New policies can be added to `src/plan.py`.
+
+What essentially is needed, is a dictionary to give to `to_ansible_dict()` (to be found in `src/plan.py`), which has the keys `hosts_up` and `hosts_down`, each containing a list of dictionaries (one per host), containing the keys `hostname`, `cpu_governor` and `condor_start_condtion`.
+
+An example dictionary could look like this:
+
+```json
+result = {
+    "hosts_up": [
+        {
+            "hostname": "host_1",
+            "cpu_governor": "ondemand",
+            "condor_start_condition": "true"
+        },
+        {
+            "hostname": "host_2",
+            "cpu_governor": "powersave",
+            "condor_start_condition": "Target.JobRuntime < 500"
+        }
+    ],
+    "hosts_down": [
+        {
+            "hostname": "host_3",
+            "cpu_governor": "",
+            "condor_start_condition": ""
+        }
+    ]
+}
+```
+
+A good place to look at for an example is the `all_up_ondemand` policy, which is built around a function that gets the benchmark results as an argument, and just builds a list of hosts based on this. A bit more involved is the `renewable` policy, which takes the forecast into account as well.
 
 
